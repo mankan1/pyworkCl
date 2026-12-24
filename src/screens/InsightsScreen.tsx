@@ -8,6 +8,7 @@ import {
   StyleSheet,
   RefreshControl,
   ActivityIndicator,
+  Platform,
 } from "react-native";
 import { getSummary, getSentiment, getPatterns } from "../api/insights";
 
@@ -300,6 +301,25 @@ export default function InsightsScreen() {
 
         <Spacer size={28} />
       </ScrollView>
+
+      {Platform.OS === "web" && (
+        <View style={{ backgroundColor: "#0d1117", borderTopWidth: 1, borderTopColor: "#1e2d40", paddingVertical: 6, paddingHorizontal: 16, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+          <a href="https://winstockoptions.com" target="_blank" rel="noopener noreferrer"
+             style={{ color: "#3b82f6", fontSize: 10, textDecoration: "none", fontWeight: "600", letterSpacing: 0.5 }}>
+            TraderValue EdgeOS signals ↗
+          </a>
+          <span style={{ color: "#1e2d40", fontSize: 10 }}>·</span>
+          <a href="https://winstockoptions.com/options-strategy/long-call" target="_blank" rel="noopener noreferrer"
+             style={{ color: "#3b82f6", fontSize: 10, textDecoration: "none" }}>
+            Options strategies ↗
+          </a>
+          <span style={{ color: "#1e2d40", fontSize: 10 }}>·</span>
+          <a href="https://winstockoptions.com/sctr" target="_blank" rel="noopener noreferrer"
+             style={{ color: "#3b82f6", fontSize: 10, textDecoration: "none" }}>
+            SCTR scanner ↗
+          </a>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
