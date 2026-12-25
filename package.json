@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "build:web": "expo export -p web --output-dir dist",
     "preview:web": "npx serve dist",
-    "vercel-build": "expo export -p web --output-dir dist"
+    "vercel-build": "expo export -p web --output-dir dist && node -e \"fetch('https://api.indexnow.org/indexnow?url=https://marketsfin.lol&key=9db753f90f7b4cd297a0c29975511fb1&keyLocation=https://marketsfin.lol/9db753f90f7b4cd297a0c29975511fb1.txt').then(r=>console.log('IndexNow:',r.status)).catch(()=>{})\""
   },
   "dependencies": {
     "@expo/metro-runtime": "~4.0.1",
